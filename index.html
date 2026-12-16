@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kuro — We Engineer Digital Gravity</title>
+    <meta
+      name="description"
+      content="kuro is an independent interactive design and WebGL engineering studio crafting kinetic identities, real-time 3D experiences, and high-conversion web architecture."
+    />
+    <meta name="theme-color" content="#09090C" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2309090C'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%230033FF' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ccircle cx='48' cy='18' r='4.5' fill='%2338BDF8'/%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.162.0/build/three.module.js"
+        }
+      }
+    </script>
+
+    <!-- Motion & Smooth Scroll Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script type="module" src="./motion.js"></script>
+  </head>
+  <body>
+    <!-- GRAND INTRO: Warm Ivory Particle Vortex Preloader -->
+    <div id="vortex-intro" class="vortex-intro" role="status" aria-live="polite">
+      <canvas id="intro-canvas" class="intro-canvas" aria-hidden="true"></canvas>
+      <div class="intro-hud">
+        <div class="intro-top">
+          <span class="mono-meta">KURO // GRAVITY ENGINE INIT</span>
+          <span id="intro-pct" class="intro-pct mono-meta">00%</span>
+        </div>
+        <div class="intro-center">
+          <div class="intro-wordmark">kuro</div>
+        </div>
+        <div class="intro-bottom">
+          <span class="mono-meta">NEW DELHI · 28.61°N 77.20°E</span>
+          <button id="skip-intro" class="skip-intro mono-meta" type="button">
+            SKIP INTRO &gt;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <header id="site-nav" class="site-nav">
+      <a href="#hero" class="nav-brand">kuro</a>
+
+      <div class="nav-meta">
+        <span class="mono-meta">28.61°N 77.20°E</span>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <span id="live-clock" class="mono-meta" data-ist-clock>--:--:-- IST</span>
+      </div>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#chapters" class="nav-link">Chapters</a>
+          <a href="#telemetry" class="nav-link">Metrics</a>
+          <a href="#gallery" class="nav-link">Works</a>
+          <a href="#blocks" class="nav-link">System</a>
+          <a href="#contact" class="nav-link nav-link-cta">Start Project</a>
+        </nav>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          MENU
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
+        <a href="#hero" class="mobile-drawer-link">00 / GRAVITY</a>
+        <a href="#chapters" class="mobile-drawer-link">01 / CHAPTERS</a>
+        <a href="#telemetry" class="mobile-drawer-link">02 / METRICS</a>
+        <a href="#gallery" class="mobile-drawer-link">03 / WORKS '26</a>
+        <a href="#blocks" class="mobile-drawer-link">04 / SYSTEM</a>
+        <a href="#contact" class="mobile-drawer-link">05 / START</a>
+      </nav>
+      <div class="mobile-drawer-meta">
+        <span class="mono-meta">NEW DELHI — GLOBAL</span>
+        <span class="mono-meta" data-ist-clock>--:--:-- IST</span>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- ACT I + II: Asymmetric 3D Hero & Continuous Scroll Chapters -->
+      <div id="hero-stage" class="hero-stage">
+        <canvas
+          id="hero-webgl"
+          class="hero-webgl"
+          aria-label="Interactive 3D kinetic monolith with concentric electric cobalt and ice-blue gyroscopic rings"
+        ></canvas>
+
+        <!-- ACT I: Asymmetric Split Hero -->
+        <section id="hero" class="section-hero" data-nav-theme="obsidian">
+          <div class="hero-vignette" aria-hidden="true"></div>
+
+          <div class="hero-grid">
+            <div class="hero-left">
+              <span class="hero-eyebrow mono-meta">INDEPENDENT INTERACTIVE STUDIO · '26</span>
+
+              <h1 class="hero-title">
+                <span class="hero-line" data-hero-line>WE ENGINEER</span>
+                <span class="hero-line hero-line-cobalt" data-hero-line>DIGITAL</span>
+                <span class="hero-line" data-hero-line>GRAVITY</span>
+              </h1>
+
+              <div class="hero-specs" aria-label="Core disciplines">
+                <span class="spec-pill mono-meta">WEBGL</span>
+                <span class="spec-pill mono-meta">MOTION</span>
+                <span class="spec-pill mono-meta">ARCHITECTURE</span>
+              </div>
+
+              <p class="hero-lead">
+                High-velocity digital flagships, real-time 3D systems, and razor-sharp interfaces
+                engineered to pull audiences in and convert on impact.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#contact" class="btn-primary">START A PROJECT →</a>
+                <a href="#gallery" class="btn-outline">EXPLORE WORK</a>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="hero-orbit-hud">
+                <span class="orbit-dot" aria-hidden="true"></span>
+                <span class="mono-meta">DRAG TO ORBIT · SCROLL TO FLY</span>
+                <span id="hero-telemetry" class="mono-meta hero-telemetry">ORBIT 00°</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACT II: Continuous Scroll Chapters -->
+        <section id="chapters" class="section-chapters" data-nav-theme="obsidian">
+          <div class="chapters-container">
+            <article class="chapter" data-chapter="1">
+              <span class="chapter-watermark" aria-hidden="true">01</span>
+              <div class="chapter-card">
+                <span class="section-index">01 / KINETIC IDENTITY</span>
+                <h2 class="chapter-title">SYSTEMS BUILT TO MOVE</h2>
+                <p class="chapter-desc">
+                  Static brand guidelines die in the browser. We architect living typographic
+                  systems, chromatic tension, and tactile physics that make every interaction feel
+                  unmistakably yours.
+                </p>
+                <div class="chapter-tags">
+                  <span class="mono-meta">SWISS GRIDS</span>
+                  <span class="mono-meta">KINETIC TYPE</span>
+                  <span class="mono-meta">ART DIRECTION</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="chapter chapter-right" data-chapter="2">
+              <span class="chapter-watermark" aria-hidden="true">02</span>
+              <div class="chapter-card">
+                <span class="section-index">02 / REAL-TIME 3D</span>
+                <h2 class="chapter-title">SHADERS AT 60FPS</h2>
+                <p class="chapter-desc">
+                  Custom Three.js geometry, procedural GLSL lighting, and responsive particle
+                  simulations calibrated for desktop and mobile GPUs—zero heavy video files, zero
+                  frame drops.
+                </p>
+                <div class="chapter-tags">
+                  <span class="mono-meta">THREE.JS</span>
+                  <span class="mono-meta">CUSTOM GLSL</span>
+                  <span class="mono-meta">INTERACTIVE 3D</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="chapter" data-chapter="3">
+              <span class="chapter-watermark" aria-hidden="true">03</span>
+              <div class="chapter-card">
+                <span class="section-index">03 / CONVERSION SYSTEMS</span>
+                <h2 class="chapter-title">CRAFT THAT CLOSES</h2>
+                <p class="chapter-desc">
+                  Spectacle without clarity is noise. Every animation guides attention directly
+                  toward product comprehension, trust, and frictionless action—backed by sub-second
+                  load speed.
+                </p>
+                <div class="chapter-tags">
+                  <span class="mono-meta">SUB-SECOND FCP</span>
+                  <span class="mono-meta">FLAGSHIP UX</span>
+                  <span class="mono-meta">TECHNICAL SEO</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Kinetic Scroll Velocity Marquee -->
+      <section id="kuro-marquee" class="kuro-marquee" aria-label="Studio capabilities ticker">
+        <div class="marquee-viewport">
+          <div class="marquee-track" data-marquee-track>
+            <div class="marquee-group">
+              <span class="marquee-item">WEBGL ENGINEERING</span>
+              <span class="marquee-sep" aria-hidden="true">//</span>
+              <span class="marquee-item marquee-accent">KINETIC IDENTITY</span>
+              <span class="marquee-sep" aria-hidden="true">//</span>
+              <span class="marquee-item">REAL-TIME 3D</span>
+              <span class="marquee-sep" aria-hidden="true">//</span>
+              <span class="marquee-item marquee-accent">CONVERSION SYSTEMS</span>
+              <span class="marquee-sep" aria-hidden="true">//</span>
+              <span class="marquee-item">KURO STUDIO</span>
+              <span class="marquee-sep" aria-hidden="true">//</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="marquee-item">WEBGL ENGINEERING</span>
+              <span class="marquee-sep">//</span>
+              <span class="marquee-item marquee-accent">KINETIC IDENTITY</span>
+              <span class="marquee-sep">//</span>
+              <span class="marquee-item">REAL-TIME 3D</span>
+              <span class="marquee-sep">//</span>
+              <span class="marquee-item marquee-accent">CONVERSION SYSTEMS</span>
+              <span class="marquee-sep">//</span>
+              <span class="marquee-item">KURO STUDIO</span>
+              <span class="marquee-sep">//</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT III: Yves Klein Cobalt Particle-Cloud Telemetry Stage -->
+      <section id="telemetry" class="section-telemetry" data-nav-theme="cobalt">
+        <canvas
+          id="cloud-canvas"
+          class="cloud-canvas"
+          aria-label="Interactive radial particle cloud inside orbital telemetry ring"
+        ></canvas>
+
+        <div class="telemetry-overlay">
+          <div class="telemetry-header">
+            <span class="section-index">02 / REAL-TIME TELEMETRY</span>
+            <h2 class="telemetry-heading">ENGINEERED FOR UNFAIR PERFORMANCE</h2>
+          </div>
+
+          <div class="telemetry-stats">
+            <div class="stat-item">
+              <span class="stat-val" data-counter data-target="60" data-suffix=" FPS">60 FPS</span>
+              <span class="stat-label mono-meta">SUSTAINED WEBGL FRAME RATE</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" data-counter data-target="0.4" data-decimals="1" data-suffix="S">0.4S</span>
+              <span class="stat-label mono-meta">FIRST CONTENTFUL PAINT</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" data-counter data-target="120" data-suffix="+">120+</span>
+              <span class="stat-label mono-meta">SHIPPED INTERACTIVE BUILDS</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" data-counter data-target="24" data-suffix="H">24H</span>
+              <span class="stat-label mono-meta">DIRECT FOUNDER RESPONSE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT IV: Angled 3D Orbital Compass Work Carousel -->
+      <section id="gallery" class="section-gallery" data-nav-theme="obsidian">
+        <div class="gallery-bg-type" aria-hidden="true">WORKS '26</div>
+
+        <canvas
+          id="gallery-webgl"
+          class="gallery-webgl"
+          aria-label="Interactive 3D orbital compass project gallery"
+        ></canvas>
+
+        <div class="gallery-hud">
+          <div class="gallery-top">
+            <span class="section-index">03 / SELECTED WORKS</span>
+            <span id="gal-step" class="mono-meta">01 — 05</span>
+          </div>
+
+          <div class="gallery-bottom">
+            <div class="gallery-info">
+              <span id="gal-meta" class="mono-meta">WEBGL SYNTHESIZER / AUDIO UI — 2026</span>
+              <h2 id="gal-title" class="gallery-title">KINETIC AUDIO</h2>
+            </div>
+
+            <div class="gallery-controls">
+              <button id="gal-prev" class="gal-btn" type="button" aria-label="Previous project">
+                ← PREV
+              </button>
+              <button id="gal-open" class="gal-btn gal-btn-primary" type="button">
+                OPEN LIVE DEMO ↗
+              </button>
+              <button id="gal-next" class="gal-btn" type="button" aria-label="Next project">
+                NEXT →
+              </button>
+            </div>
+          </div>
+
+          <div id="gal-dots" class="gallery-dots" role="tablist" aria-label="Select project">
+            <button type="button" class="gal-dot is-active" data-gal-index="0" aria-label="Project 1: KINETIC AUDIO"></button>
+            <button type="button" class="gal-dot" data-gal-index="1" aria-label="Project 2: VELO RUN"></button>
+            <button type="button" class="gal-dot" data-gal-index="2" aria-label="Project 3: ARC // 09"></button>
+            <button type="button" class="gal-dot" data-gal-index="3" aria-label="Project 4: MONO PAY"></button>
+            <button type="button" class="gal-dot" data-gal-index="4" aria-label="Project 5: COBALT LAB"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT V (Part 1): 3D Mechanical Unfolding Blocks -->
+      <section id="blocks" class="section-blocks" data-nav-theme="ivory">
+        <div class="blocks-bg-type" aria-hidden="true">SYSTEM</div>
+
+        <div class="blocks-container">
+          <div class="blocks-header">
+            <span class="section-index">04 / MECHANICAL SYSTEM</span>
+            <h2 class="blocks-heading">CLICK A MODULE TO UNFOLD</h2>
+            <span class="mono-meta">04 INTERACTIVE UNITS</span>
+          </div>
+
+          <div class="blocks-grid">
+            <!-- Block 01: Strategy -->
+            <article
+              class="mech-block"
+              data-block="01"
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="mech-hinge">
+                <div class="mech-door-front">
+                  <div class="mech-door-top">
+                    <span class="mech-num mono-meta">01</span>
+                    <span class="mech-cue mono-meta">[UNFOLD ↘]</span>
+                  </div>
+                  <h3 class="mech-title">STRATEGY</h3>
+                  <span class="mech-sub mono-meta">POSITIONING / ARCHITECTURE</span>
+                </div>
+                <div class="mech-door-back" aria-hidden="true">
+                  <span class="mono-meta">UNIT 01 // ACTIVE</span>
+                </div>
+              </div>
+              <div class="mech-interior">
+                <div class="mech-interior-top">
+                  <span class="mono-meta">01 / STRATEGY</span>
+                  <span class="mono-meta">WK 01</span>
+                </div>
+                <p class="mech-desc">
+                  Zero fluff decks. We dissect your product, audience, and conversion funnel to
+                  blueprint an interactive flagship that commands your category.
+                </p>
+                <ul class="mech-list">
+                  <li>Competitive teardowns &amp; positioning</li>
+                  <li>Information &amp; narrative architecture</li>
+                  <li>Interactive prototype wireframes</li>
+                  <li>Conversion &amp; technical SEO roadmap</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Block 02: Design -->
+            <article
+              class="mech-block"
+              data-block="02"
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="mech-hinge">
+                <div class="mech-door-front">
+                  <div class="mech-door-top">
+                    <span class="mech-num mono-meta">02</span>
+                    <span class="mech-cue mono-meta">[UNFOLD ↘]</span>
+                  </div>
+                  <h3 class="mech-title">DESIGN</h3>
+                  <span class="mech-sub mono-meta">SWISS SYSTEMS / ART DIRECTION</span>
+                </div>
+                <div class="mech-door-back" aria-hidden="true">
+                  <span class="mono-meta">UNIT 02 // ACTIVE</span>
+                </div>
+              </div>
+              <div class="mech-interior">
+                <div class="mech-interior-top">
+                  <span class="mono-meta">02 / DESIGN</span>
+                  <span class="mono-meta">WK 02–03</span>
+                </div>
+                <p class="mech-desc">
+                  Razor-sharp Swiss typography, electric cobalt &amp; ice-blue contrast, and tactile
+                  interface systems built directly for live browser physics.
+                </p>
+                <ul class="mech-list">
+                  <li>Kinetic typography &amp; grid systems</li>
+                  <li>Bespoke UI &amp; component libraries</li>
+                  <li>Procedural graphic &amp; poster art direction</li>
+                  <li>Responsive desktop &amp; mobile choreography</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Block 03: WebGL & Code -->
+            <article
+              class="mech-block"
+              data-block="03"
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="mech-hinge">
+                <div class="mech-door-front">
+                  <div class="mech-door-top">
+                    <span class="mech-num mono-meta">03</span>
+                    <span class="mech-cue mono-meta">[UNFOLD ↘]</span>
+                  </div>
+                  <h3 class="mech-title">WEBGL &amp; CODE</h3>
+                  <span class="mech-sub mono-meta">THREE.JS / GLSL / GSAP</span>
+                </div>
+                <div class="mech-door-back" aria-hidden="true">
+                  <span class="mono-meta">UNIT 03 // ACTIVE</span>
+                </div>
+              </div>
+              <div class="mech-interior">
+                <div class="mech-interior-top">
+                  <span class="mono-meta">03 / WEBGL &amp; CODE</span>
+                  <span class="mono-meta">WK 03–05</span>
+                </div>
+                <p class="mech-desc">
+                  Custom GLSL shaders, real-time 3D refraction, and silky 60fps scroll engineering
+                  compiled with zero bloat and sub-second load times.
+                </p>
+                <ul class="mech-list">
+                  <li>Custom Three.js &amp; GLSL shader engineering</li>
+                  <li>Lenis inertia &amp; GSAP ScrollTrigger</li>
+                  <li>Interactive canvas &amp; micro-UI prototypes</li>
+                  <li>Cross-GPU profiling &amp; mobile fallbacks</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Block 04: Launch & Pricing -->
+            <article
+              class="mech-block"
+              data-block="04"
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="mech-hinge">
+                <div class="mech-door-front">
+                  <div class="mech-door-top">
+                    <span class="mech-num mono-meta">04</span>
+                    <span class="mech-cue mono-meta">[UNFOLD ↘]</span>
+                  </div>
+                  <h3 class="mech-title">LAUNCH &amp; PRICING</h3>
+                  <span class="mech-sub mono-meta">TRANSPARENT TIERS / DEPLOY</span>
+                </div>
+                <div class="mech-door-back" aria-hidden="true">
+                  <span class="mono-meta">UNIT 04 // ACTIVE</span>
+                </div>
+              </div>
+              <div class="mech-interior">
+                <div class="mech-interior-top">
+                  <span class="mono-meta">04 / LAUNCH &amp; PRICING</span>
+                  <span class="mono-meta">INR / GLOBAL</span>
+                </div>
+                <div class="mech-pricing">
+                  <div class="mech-tier">
+                    <span class="mech-tier-name">LANDING</span>
+                    <span class="mech-tier-val">₹18K</span>
+                    <span class="mono-meta">1–2 WKS</span>
+                  </div>
+                  <div class="mech-tier">
+                    <span class="mech-tier-name">FLAGSHIP</span>
+                    <span class="mech-tier-val">₹45K</span>
+                    <span class="mono-meta">3–4 WKS</span>
+                  </div>
+                  <div class="mech-tier">
+                    <span class="mech-tier-name">3D / WEBGL</span>
+                    <span class="mech-tier-val">₹95K+</span>
+                    <span class="mono-meta">5–7 WKS</span>
+                  </div>
+                </div>
+                <p class="mech-desc">
+                  50% initiation, 50% on launch. Full DNS, SSL, analytics, and clean code handover
+                  included.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT V (Part 2): Electric Cobalt Grand Finale & Inquiry -->
+      <section id="contact" class="section-contact" data-nav-theme="cobalt">
+        <div class="contact-container">
+          <div class="contact-hero">
+            <span class="section-index">05 / INITIATE</span>
+            <h2 class="contact-headline">
+              <span>LET'S</span>
+              <span>BUILD</span>
+              <span>GRAVITY</span>
+            </h2>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-estimator">
+              <div class="estimator-block">
+                <span class="mono-meta">SELECT PROJECT SCOPE</span>
+                <div class="scope-pills" role="group" aria-label="Select project scope">
+                  <button
+                    type="button"
+                    class="scope-pill is-active"
+                    data-scope="Landing"
+                    data-price="18000"
+                    data-timeline="1–2 WEEKS"
+                  >
+                    Landing
+                  </button>
+                  <button
+                    type="button"
+                    class="scope-pill"
+                    data-scope="Flagship"
+                    data-price="45000"
+                    data-timeline="3–4 WEEKS"
+                  >
+                    Flagship
+                  </button>
+                  <button
+                    type="button"
+                    class="scope-pill"
+                    data-scope="3D / WebGL"
+                    data-price="95000"
+                    data-timeline="5–7 WEEKS"
+                  >
+                    3D / WebGL
+                  </button>
+                  <button
+                    type="button"
+                    class="scope-pill"
+                    data-scope="E-Commerce"
+                    data-price="65000"
+                    data-timeline="4–6 WEEKS"
+                  >
+                    E-Commerce
+                  </button>
+                </div>
+
+                <div class="est-readout">
+                  <span class="mono-meta">ESTIMATED INVESTMENT</span>
+                  <div id="est-price" class="est-price">₹18,000+</div>
+                  <span id="est-timeline" class="mono-meta">TIMELINE: 1–2 WEEKS</span>
+                </div>
+              </div>
+
+              <div class="contact-direct">
+                <button
+                  id="copy-email"
+                  class="direct-link"
+                  type="button"
+                  data-email="hello@kuro.studio"
+                >
+                  hello@kuro.studio <span class="copy-tag">[COPY]</span>
+                </button>
+
+                <a
+                  class="whatsapp-btn"
+                  href="https://wa.me/919999999999?text=Hi%20kuro%2C%20I%20want%20to%20engineer%20digital%20gravity."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WHATSAPP DIRECT ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-form-wrap">
+              <form
+                id="inquiry-form"
+                class="inquiry-form"
+                action="https://api.web3forms.com/submit"
+                method="POST"
+                novalidate
+              >
+                <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+                <input type="hidden" name="subject" value="New Project Brief — kuro" />
+                <input id="field-scope" type="hidden" name="scope" value="Landing (₹18,000+)" />
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  class="sr-only"
+                  tabindex="-1"
+                  autocomplete="off"
+                  aria-hidden="true"
+                />
+
+                <div class="form-field">
+                  <label for="field-name">01 / YOUR NAME</label>
+                  <input
+                    id="field-name"
+                    name="name"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Aarav Mehta"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="field-email">02 / EMAIL ADDRESS</label>
+                  <input
+                    id="field-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="aarav@company.com"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="field-brief">03 / PROJECT BRIEF</label>
+                  <textarea
+                    id="field-brief"
+                    name="brief"
+                    rows="4"
+                    required
+                    placeholder="Tell us about your launch, product, timeline, and ambitions..."
+                  ></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button id="inquiry-submit" type="submit" class="btn-submit">
+                    SEND BRIEF →
+                  </button>
+                  <p id="form-status" class="form-status mono-meta" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Monumental kuro Footer -->
+    <footer id="footer" class="site-footer" data-nav-theme="obsidian">
+      <div class="footer-top">
+        <div class="footer-meta">
+          <span class="mono-meta">NEW DELHI · 28.61°N 77.20°E</span>
+          <span class="mono-meta" data-ist-clock>--:--:-- IST</span>
+          <span class="mono-meta">© 2026 KURO STUDIO</span>
+        </div>
+        <button id="back-to-top" class="back-to-top mono-meta" type="button">
+          BACK TO TOP ↑
+        </button>
+      </div>
+      <div class="footer-monument" aria-hidden="true">kuro</div>
+    </footer>
+
+    <!-- Interactive Live Demo Modal -->
+    <div id="demo-modal" class="demo-modal" aria-hidden="true">
+      <div class="demo-modal-backdrop" data-demo-close></div>
+      <div
+        class="demo-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="demo-title"
+      >
+        <div class="demo-topbar">
+          <div class="demo-meta-group">
+            <span id="demo-index" class="mono-meta">01 — 05</span>
+            <span class="mono-meta" aria-hidden="true">/</span>
+            <span id="demo-tag" class="mono-meta">WEBGL SYNTHESIZER / AUDIO UI</span>
+          </div>
+          <button
+            id="demo-close"
+            class="demo-close mono-meta"
+            type="button"
+            aria-label="Close live demo"
+          >
+            CLOSE [ESC]
+          </button>
+        </div>
+
+        <div class="demo-header">
+          <h2 id="demo-title" class="demo-title">KINETIC AUDIO</h2>
+        </div>
+
+        <div id="demo-stage" class="demo-stage" aria-live="polite"></div>
+
+        <div class="demo-footer">
+          <p id="demo-desc" class="demo-desc"></p>
+          <button id="demo-inquire" class="gal-btn gal-btn-primary" type="button">
+            BUILD SOMETHING LIKE THIS →
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
